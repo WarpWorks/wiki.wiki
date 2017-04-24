@@ -8,5 +8,5 @@ WarpWorks Studio provides a web-based tool for rapid creation of data models, as
 
 # WarpWorks Core
 The WarpWorks Core currently implements:
-* Core APIs and MetaModel: [Overview](core_metamodel)
+* Core APIs and MetaModel: [Overview](Core:1:WarpWorks-MetaModel)
 * Simple Model Notation: [SMN](core_smn)
