@@ -4,7 +4,7 @@ The W2MM is divided into two parts:
 * Model: Contains elements to manage enties (more strictly speaking entity definitions), the properties of entities, as well as the relationships between entities
 * View: Contains elements which are needed to defined views, including table views and pages views
 
-The W2MM is implemented in the [Core Library](https://github.com/WarpWorks/core/tree/master/lib). It is also formally defined [here](https://github.com/WarpWorks/core/blob/master/mda/WarpWorks.smn) (using the Simple Model Notation).
+The W2MM is implemented in the [Core Library](https://github.com/WarpWorks/core/tree/master/lib). It is also formally defined [here](https://github.com/WarpWorks/core/blob/master/mda/WarpWorks.smn) (using [SMN](https://github.com/WarpWorks/wiki/wiki/Core:2:Simple-Model-Notation)).
 
 # Overview
 The following diagram provides an overview of all of the elements of the W2MM, using UML.
