@@ -5,5 +5,5 @@ Welcome to the WarpWorks project! The goal of WarpWorks is to provide a data-dri
 
 # WarpWorks Core
 The WarpWorks Core currently implements:
-* Core APIs and MetaModel - [Overview](core_metamodel)
-* Simple Model Notation - [SMN](core_smn)
+* Core APIs and MetaModel: [Overview](core_metamodel)
+* Simple Model Notation: [SMN](core_smn)
