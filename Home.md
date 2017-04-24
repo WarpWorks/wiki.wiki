@@ -1,2 +1,2 @@
 Welcome to the wiki wiki!
-[SMN](core/smn)
+[SMN](core_smn)
