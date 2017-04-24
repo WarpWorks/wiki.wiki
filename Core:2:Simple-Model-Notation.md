@@ -4,8 +4,6 @@ SMN files are usually translated into full WarpWorks models, e.g. using the Warp
 
 Please notice that SMN only represents a **sub-set** of WarpWorks Domain Models. For example, SMN makes no assumptions about cardinality, averages, views, and other peoperties of full WarpWorks Domain Models. Hence, **SMN is usually used to bootstrap projects**, but not as the central model representation.
 
-`xxx`
-`yyy`
-`xxx`
-> dddd
-> xxxx
+    xxx
+    xxx
+    xxx
