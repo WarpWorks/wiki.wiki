@@ -10,7 +10,7 @@ The following diagrams illustrates these three key concepts:
 
 ![Core Overview](https://github.com/WarpWorks/wiki/blob/master/images/Core_Overview.png)
 
-Notice that we are using a simplified UML notation here. A solid like with a "diamond" shape indicates an aggregation relationship (i.e. the entity with the diamond-shape aggregates the other entity). Associations are shown using a dashed line. For example, A aggregates B, while B is referencing C via an association. A and C are documents, aggregating the other elements. If A is deleted, all "embedded" entities (i.e. all entities in the same document) are deleted, as well as all aggregated documents - in this case all documents of type C.
+Notice that we are using a simplified UML notation here. A solid line with a "diamond" shape indicates an aggregation relationship (i.e. the entity with the diamond-shape aggregates the other entity). Associations are shown using a dashed line. For example, A aggregates B, while B is referencing C via an association. A and C are documents, aggregating the other elements. If A is deleted, all "embedded" entities (i.e. all entities in the same document) are deleted, as well as all aggregated documents - in this case all documents of type C.
 
 The analysis and design phase in a WarpWorks-based project usually looks like this:
 * Analysts and subject-matter experts provide input focusing on identifying key entities and their relationships, not worrying about entity clustering initially.
@@ -18,5 +18,16 @@ The analysis and design phase in a WarpWorks-based project usually looks like th
 * The clustering of entities into documents is usually based on assumptions about the quantitative model, i.e. how many instances of which entity types will populate the solution.
 * Again, the quantitative model is something provided by business analysts and subject-matter experts. It plays a key role in clustering the data model, as well as generating test data, etc.
 * WarpWorks Studio provides tools that can help automate the model clustering process, using the "Quantity Model" feature in WarpWorks Studio.
+
+## Example
+Let`s assume we want to create a new Solution "MyShop", which manages customer data and orders.
+For each customer, we want to save a number of addresses. Each address migh have multiple phone numbers.
+This is our first aggregation hierarchy. We are making the following assumptions about the quantitative model: 
+* A customer usually has 1-3 active addresses (home, office, etc), and maybe 2-3 new addresses over his lifetime.
+* An address usually has 1-2 phone numbers (land line, fax, etc.)
+
+So the average total number of address and phone entities is likely to be something like 2 active addresses * 2 addresses over time = 4 address entities, plus 4 * 2 = 8 phone numbers, say 12 entities in average.
+This kind of "average" distribute
+Actually, "average" is a key information that we are looking for in WarpWorks data models, since 
 
 # Views
