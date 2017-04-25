@@ -10,6 +10,13 @@ The following diagrams illustrates these three key concepts:
 
 ![Core Overview](https://github.com/WarpWorks/wiki/blob/master/images/Core_Overview.png)
 
-Notice that we are using a simplified UML notation here. A solid like with a "diamond" shape indicates an aggregation relationship (i.e. the entity with the diamond-shape aggregates the other entity). Associations are shown using a dashed line.
+Notice that we are using a simplified UML notation here. A solid like with a "diamond" shape indicates an aggregation relationship (i.e. the entity with the diamond-shape aggregates the other entity). Associations are shown using a dashed line. For example, A aggregates B, while B is referencing C via an association. A and C are documents, aggregating the other elements. If A is deleted, all "embedded" entities (i.e. all entities in the same document) are deleted, as well as all aggregated documents - in this case all documents of type C.
+
+The analysis and design phase in a WarpWorks-based project usually looks like this:
+* Analysts and subject-matter experts provide input focusing on identifying key entities and their relationships, not worrying about entity clustering initially.
+* Solution architects can then add clustering information in a second design stage - this can be seen as a technical refinement of the original business design, which does not necessarily have to change the original design.
+* The clustering of entities into documents is usually based on assumptions about the quantitative model, i.e. how many instances of which entity types will populate the solution.
+* Again, the quantitative model is something provided by business analysts and subject-matter experts. It plays a key role in clustering the data model, as well as generating test data, etc.
+* WarpWorks Studio provides tools that can help automate the model clustering process, using the "Quantity Model" feature in WarpWorks Studio.
 
 # Views
