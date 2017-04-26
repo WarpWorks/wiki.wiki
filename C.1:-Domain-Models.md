@@ -65,8 +65,16 @@ WarpWorks Studio will use the definition of `Many`, as well as the `Average` inf
 * Different implementations might add different amounts of meta-data to each entity (e.g. type information, etc).
 * The data storage mechanism used might have different requirements on clustering than, for example, the APIs used to access and manage the data remotely (e.g. REST)
 
-Nevertheless, we found that starting to think along the lines discussed here is usually a very good starting point for optimizing your data models. Having direct tool support like in WarpWorks Studio for these kinds of heuristics is also often very valuable. And finally, being able to use these heuristics to automatically generate realistic test data will help you finding our where the heuristics are working in the real work, and where they are breaking. Identifying bottlenecks early in the design phase help optimizing your data schema early, which in turn helps minimizing costs for changes further down the line.
+Nevertheless, we found that working along the lines discussed here is usually a very good starting point for optimizing your data models. Having direct tool support like in WarpWorks Studio for these kinds of heuristics is also often very valuable. And finally, being able to use these heuristics to automatically generate realistic test data will help you finding our where the heuristics are working in the real work, and where they are breaking. Identifying bottlenecks early in the design phase help optimizing your data schema early, which in turn helps minimizing costs for changes further down the line.
 
-### Final Model
+### Full Model & Discussion
+The final data model for our simple MyStore application could look like in the diagram below. A couple of things can be noticed here:
+* The model also contain the mandatory root entity, in this case `#MyShop`
+* Addresses can either be part of customers or of suppliers
+* Associations can cross document boundaries (e.g. invoiceAddress refers from a document of type `Order` to an `Address`, which is part of `Customer`)
+
 ![Final Model](https://github.com/WarpWorks/wiki/blob/master/images/Core_MyShopDetailed.png)
+
+
+
 # Views
