@@ -33,13 +33,13 @@ With this information at hand, it is relatively straight forward to create an in
 
 ![MyShop](https://github.com/WarpWorks/wiki/blob/master/images/Core_MyShopSimple.png)
 
-### Quantitative Model
+This initial model defines an aggregation hierarchy with `Customer` at the top, aggregating entities like `Order` and `Address`. Orders have `OrderItem`s, Addresses have `PhoneNumber`s. So far, so good.
 
-The initial model defines an aggregation hierarchy with `Customer` at the top, aggregating entities like `Order` and `Address`. Orders have `OrderItem`s, Addresses have `PhoneNumber`s. So far, so good.
+### Quantitative Model
 
 In the next step, we now want to refine this model to also define a clustering structure - effectively clustering entities into documents for storage in a DB or transfer via REST. For this, we first of all have to understand the quantitative model of our solution. 
 
-For out example, let`s make the following assumptions about the quantitative model: 
+For our example, let`s make the following assumptions about the quantitative model: 
 * A customer usually has 1-3 (average=2) active addresses (home, office, etc), and maybe 2-4 (average=3) new addresses over his lifetime (let`s assume we want to keep old addresses and only mark them as "removed").
 * An address usually has 1-3 (average=2) phone numbers (land line, fax, etc.)
 
