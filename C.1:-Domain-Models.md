@@ -29,18 +29,29 @@ Let`s assume we want to create a new Solution "MyShop", which manages customer d
 For each customer, we want to manage a number of addresses, e.g. delivery address and invoice address. Each address can have multiple phone numbers. We also want to have a designated "default" number which should be called first, if needed. 
 Customer can create orders, each order can have multiple order items. An order item has a quantity and a reference to a product. Products can come from different suppliers.
 
-With this information at hand, it is relatively straight forward to create an initial data model. 
+With this information at hand, it is relatively straight forward to create an initial data model. Focusing on the customer entity initially, this might look like the following:
 
-We are making the following assumptions about the quantitative model: 
+![MyShop](https://github.com/WarpWorks/wiki/blob/master/images/Core_MyShopSimple.png)
+
+### Quantitative Model and Clustering
+
+The initial model defines an aggregation hierarchy with `Customer` at the top, aggregating orders and addresses. Orders have OrderItem, Addresses have PhoneNumbers. So far, so good.
+
+In the next step, we now want to refine this model to also define a clustering structure - effectively clustering entities into documents for storage in a DB or transfer via REST. For this, we first of all have to understand the quantitative model of our solution. 
+
+For out example, let`s make the following assumptions about the quantitative model: 
 * A customer usually has 1-3 (average=2) active addresses (home, office, etc), and maybe 2-4 (average=4) new addresses over his lifetime.
 * An address usually has 1-3 (average=3) phone numbers (land line, fax, etc.)
 
 So the average total number of addresses is likely to be something like 2 active addresses * 3 addresses over time = 6 address entities / customer. Adding 3 phone numbers per address (6 * 3 = 18), this would result in 24 (6+18) entities in average for the address data for one customer over his lifetime.
 
-What we actually just did was to create a quantitative model for our 
+For orders, the quantitative model looks something like the following:
+* A customer makes 10 orders / year. Over an estimated customer lifetime of 10 years, this makes 100 orders / customer
+* Each order has between 1-10 items, let`s assume 5 in average
 
+This means there will be 100 + 100 * 5 = 600 order related entities per customer.
 
-This kind of "average" distribute
-Actually, "average" is a key information that we are looking for in WarpWorks data models, since 
+This information is a good starting point for our clustering exercise: 24 address entities seem like few, while 600 order related entities seem like many. In fact, WarpWorks defines a global constant called `Many` per domain, which helps the system making suggestions for tasks like clustering. Let´s assume that in our case, `Many=100` (which is the default). 
+So in this example, with 600>100 (order data) and 24<100 (address data), address data seems like a good candidate to be part of the document cluster `Customer`, while order data seems like an entity that should be treated as a first class document on its own.
 
 # Views
