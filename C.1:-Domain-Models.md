@@ -67,14 +67,36 @@ WarpWorks Studio will use the definition of `Many`, as well as the `Average` inf
 
 Nevertheless, we found that working along the lines discussed here is usually a very good starting point for optimizing your data models. Having direct tool support like in WarpWorks Studio for these kinds of heuristics is also often very valuable. And finally, being able to use these heuristics to automatically generate realistic test data will help you finding our where the heuristics are working in the real work, and where they are breaking. Identifying bottlenecks early in the design phase help optimizing your data schema early, which in turn helps minimizing costs for changes further down the line.
 
-### Full Model & Discussion
-The final data model for our simple MyStore application could look like in the diagram below. A couple of things can be noticed here:
-* The model also contain the mandatory root entity, in this case `#MyShop`
-* Addresses can either be part of customers or of suppliers
-* Associations can cross document boundaries (e.g. invoiceAddress refers from a document of type `Order` to an `Address`, which is part of `Customer`)
+### Inheritance
+
+Inheritance is one of the most powerful features of modern, object-oriented systems. WarpWorks supports single inheritance. This means each entity type can be a specialization of exactly one other entity type. In effect, a derived entity type inherits all properties, associations and aggregations of the base type.
+
+Inheritance is a powerful feature, but it also makes working with heuristics and quantitative models more difficult. WarpWorks Studio will fully support the management of quantitative models in combination with inheritance.
+
+### Complete Data Model
+A more complete data model for our simple MyStore application could look like in the diagram below. 
 
 ![Final Model](https://github.com/WarpWorks/wiki/blob/master/images/Core_MyShopDetailed.png)
 
+A couple of things can be noticed here:
+* The model also contains the mandatory root entity, in this case `#MyShop`
+* `Address`es can either be part of `Customer`s or of `Supplier`s
+* Associations can cross document boundaries (e.g. `invoiceAddress` refers from a document of type `Order` to an `Address`, which is part of `Customer`)
 
+### Cross-Document References
+
+As we could see from the MyShop example above, understanding exactly how document-level entities and embedded entities can be linked accross document boundaries is important. The following table shows which combinations are supported in WarpWorks:
+
+![Compatibility Table](https://github.com/WarpWorks/wiki/blob/master/images/Core_Table.png)
+
+### Implementation of Document Clustering in WarpWorks
+
+In a WarpWorks data model, each entity type can be declared either as a `Document` or as an `Embedded Entity`.
+In many respects, both types are treated as equal: both can have properties, associations and aggregations. Also, both can be referred to by view definitions. There are only some limitations with respect to cross-document references, as discussed in the previous section.
+
+The qualification of an entity type as either `Document` or `Embedded Entity` is a powerful mechanism for implementations based on WarpWorks domain models. For example, an implementation will most likely use this information to determine how best to store data, and how to expose data via APIs most efficiently.
+
+Instead of making the differentiation between document and embedded on the entity type level, this differentiation could also have been made as part of the definition of aggregation relationships. This way, for example, an `Address` could be embedded into a `Customer`, but could also be a self-contained document in an address database. However, we found that the additional flexibility won by this approach would be bought at the cost of significantly increased complexity when dealing with domain models. Hence, the decision was made to make this differentiation on the entity level.
 
 # Views
+TBD
