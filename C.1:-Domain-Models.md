@@ -20,7 +20,7 @@ The analysis and design phase in a WarpWorks-based project usually looks like th
 * Analysts and subject-matter experts provide input to identify key entities and their relationships. During this initial design phase, they would not worry about clustering of entites.
 * Solution architects will then add clustering information during a design refinement stage. It is important that the original business-oriented design remains intact: **this is not like the normalization process in relational database design**, which often results in very technical models which are not recoginzable to business analysts anymore!
 * The clustering of entities into documents is usually based on assumptions about the quantitative model, i.e. how many instances of which particular entity types will populate the solution.
-* Again, the quantitative model is usually provided by business analysts and subject-matter experts - since they usually have the know-how to determine the occurence of specific data types, e.g. based on predicted business volumes.
+* The quantitative model is usually provided by business analysts and subject-matter experts - since they have the know-how to determine the expected averate volumes of specific data types, e.g. based on predicted business volumes.
 * The quantitative models can then be used by the solution architects to identify scalable cluster structures. Also, the quantitative models are used for generating realistic test data, as we will see later.
 * Finally, WarpWorks Studio provides tools that can help automate the model clustering process, using the "Quantity Model" feature in WarpWorks Studio.
 
@@ -28,10 +28,14 @@ The analysis and design phase in a WarpWorks-based project usually looks like th
 Let`s assume we want to create a new Solution "MyShop", which manages customer data and orders.
 For each customer, we want to save a number of addresses. Each address migh have multiple phone numbers.
 This is our first aggregation hierarchy. We are making the following assumptions about the quantitative model: 
-* A customer usually has 1-3 active addresses (home, office, etc), and maybe 2-3 new addresses over his lifetime.
-* An address usually has 1-2 phone numbers (land line, fax, etc.)
+* A customer usually has 1-3 (average=2) active addresses (home, office, etc), and maybe 2-4 (average=4) new addresses over his lifetime.
+* An address usually has 1-3 (average=3) phone numbers (land line, fax, etc.)
 
-So the average total number of address and phone entities is likely to be something like 2 active addresses * 2 addresses over time = 4 address entities, plus 4 * 2 = 8 phone numbers, say 12 entities in average.
+So the average total number of addresses is likely to be something like 2 active addresses * 3 addresses over time = 6 address entities / customer. Adding 3 phone numbers per address (6 * 3 = 18), this would result in 24 (6+18) entities in average for the address data for one customer over his lifetime.
+
+What we actually just did was to create a quantitative model for our 
+
+
 This kind of "average" distribute
 Actually, "average" is a key information that we are looking for in WarpWorks data models, since 
 
