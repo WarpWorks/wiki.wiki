@@ -52,13 +52,21 @@ For orders, the quantitative model looks something like the following:
 This means there will be 100 + 100 * 5 = 600 order-related entities per customer.
 ![Quantitative Model](https://github.com/WarpWorks/wiki/blob/master/images/Core_MyShopQM.png)
 ### Clustering / Document Structure
-Out simple quantitative model is a good starting point for our clustering exercise: 18 address entities seem like few, while 600 order related entities seem like many. In fact, WarpWorks defines a global constant called `Many` per domain, which helps the system making suggestions for tasks like clustering. Let´s assume that in our case, `Many=100` (which is the default). 
+Our simple quantitative model is a good starting point for our clustering exercise: 18 address entities seem like few, while 600 order related entities seem like many. In fact, WarpWorks defines a global constant called `Many` per domain, which helps the system making suggestions for tasks like clustering. Let´s assume that in our case, `Many=100` (which is the default). 
 So in this example:
 * Order Data: 600>100 => Many
 * Address Data: 18<100 => Few
 Consequently, address data seems like a good candidate to be part of the document cluster `Customer`, while order data seems like an entity that should be treated as a first class document on its own. The figure below shows the result.
 
 ![Model with Clustering](https://github.com/WarpWorks/wiki/blob/master/images/Core_MyShopWithDocStructure.png)
+
+WarpWorks Studio will use the definition of `Many`, as well as the `Average` information attached to the model elements, and automatically make suggestions for a suitable clustering structure in data models. However, notice that this is not an exact science:
+* Different entity types are likely to include different amounts of data - from a single boolean to properties with long texts or even BLOBs (binary large object).
+* Different implementations might add different amounts of meta-data to each entity (e.g. type information, etc).
+* The data storage mechanism used might have different requirements on clustering than, for example, the APIs used to access and manage the data remotely (e.g. REST)
+
+Nevertheless, we found that starting to think along the lines discussed here is usually a very good starting point for optimizing your data models. Having direct tool support like in WarpWorks Studio for these kinds of heuristics is also often very valuable. And finally, being able to use these heuristics to automatically generate realistic test data will help you finding our where the heuristics are working in the real work, and where they are breaking. Identifying bottlenecks early in the design phase help optimizing your data schema early, which in turn helps minimizing costs for changes further down the line.
+
 ### Final Model
 ![Final Model](https://github.com/WarpWorks/wiki/blob/master/images/Core_MyShopDetailed.png)
 # Views
