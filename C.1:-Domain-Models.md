@@ -2,7 +2,7 @@ Domain models are the core of each WarpWorks project. They include data models a
 * **Data Models** are definig the entity types used in a project, e.g. `Customer`, `Account` or `Order`. Data models include properties, associations, aggregations, and inheritance.
 * **View Definitions** are used to automatically create application components, which can be used to browse and edit instances of the data models. If using the WarpWorks code generation framework, views are generated and can be later modified. Views can als be accessed through the generic WarpWorks core API, in order to implement dynamic applications.
 
-Business analysts and subject-matter experts collaborate with solution architects create domain models, using the WarpWorks studio. This section describes the structure of WarpWorks domain models from a user perspective. For a more formal definition, click [here](https://github.com/WarpWorks/wiki/wiki/C.2:-WarpWorks-MetaModel).
+Business analysts and subject-matter experts collaborate with solution architects to create domain models, using the WarpWorks studio. This section describes the structure of WarpWorks domain models from a user perspective. For a more formal definition, click [here](https://github.com/WarpWorks/wiki/wiki/C.2:-WarpWorks-MetaModel).
 
 # Data Models
 Data models in WarpWorks are designed to leverage existing best-practices from Object Oriented Modeling and Design, combining them with the needs of modern architectures like REST and No-SQL/Document DBMS. As a result, WarpWorks data models are structured arround the following 3 key concepts:
