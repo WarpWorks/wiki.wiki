@@ -26,8 +26,12 @@ The analysis and design phase in a WarpWorks-based project usually looks like th
 
 ## Example
 Let`s assume we want to create a new Solution "MyShop", which manages customer data and orders.
-For each customer, we want to save a number of addresses. Each address migh have multiple phone numbers.
-This is our first aggregation hierarchy. We are making the following assumptions about the quantitative model: 
+For each customer, we want to manage a number of addresses, e.g. delivery address and invoice address. Each address can have multiple phone numbers. We also want to have a designated "default" number which should be called first, if needed. 
+Customer can create orders, each order can have multiple order items. An order item has a quantity and a reference to a product. Products can come from different suppliers.
+
+With this information at hand, it is relatively straight forward to create an initial data model. 
+
+We are making the following assumptions about the quantitative model: 
 * A customer usually has 1-3 (average=2) active addresses (home, office, etc), and maybe 2-4 (average=4) new addresses over his lifetime.
 * An address usually has 1-3 (average=3) phone numbers (land line, fax, etc.)
 
