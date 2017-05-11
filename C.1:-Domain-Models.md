@@ -98,5 +98,10 @@ The qualification of an entity type as either `Document` or `Embedded Entity` is
 
 Instead of making the differentiation between document and embedded on the entity type level, this differentiation could also have been made as part of the definition of aggregation relationships. This way, for example, an `Address` could be embedded into a `Customer`, but could also be a self-contained document in an address database. However, we found that the additional flexibility won by this approach would be bought at the cost of significantly increased complexity when dealing with domain models. Hence, the decision was made to make this differentiation on the entity level.
 
+## Example DB Mapping
+The following shows a mapping of a domain model - including document and embedded entity - to MongoDB (from the WarpJS implementation)
+![Mongo Example](https://github.com/WarpWorks/wiki/blob/master/images/Core_MongoSchema.png)
+
+
 # Views
 TBD
